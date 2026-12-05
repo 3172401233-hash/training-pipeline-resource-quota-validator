@@ -1,0 +1,28 @@
+{
+  "quota": {
+    "gpu": 4,
+    "cpu": 32,
+    "object_storage": 500
+  },
+  "events": [
+    {"type": "register_stage", "stage_id": "extract", "depends_on": [], "requested": {"cpu": 4, "object_storage": 100}},
+    {"type": "reserve", "stage_id": "extract"},
+    {"type": "start", "stage_id": "extract"},
+    {"type": "usage", "stage_id": "extract", "actual": {"cpu": 3, "object_storage": 90}},
+    {"type": "complete", "stage_id": "extract"},
+    {"type": "release", "stage_id": "extract"},
+
+    {"type": "register_stage", "stage_id": "train", "depends_on": ["extract"], "requested": {"gpu": 2, "cpu": 8, "object_storage": 200}},
+    {"type": "reserve", "stage_id": "train"},
+    {"type": "start", "stage_id": "train"},
+    {"type": "usage", "stage_id": "train", "actual": {"gpu": 2, "cpu": 7, "object_storage": 190}},
+    {"type": "complete", "stage_id": "train"},
+    {"type": "release", "stage_id": "train"},
+
+    {"type": "register_stage", "stage_id": "evaluate", "depends_on": ["train"], "requested": {"gpu": 2, "cpu": 8, "object_storage": 100}},
+    {"type": "reserve", "stage_id": "evaluate"},
+    {"type": "start", "stage_id": "evaluate"},
+    {"type": "complete", "stage_id": "evaluate"},
+    {"type": "release", "stage_id": "evaluate"}
+  ]
+}
